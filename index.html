@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>N L S Karthikeya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+<style>
+:root {
+  --accent: #19b3ac;
+  --bg: #eef7fc;
+  --card: #ffffff;
+  --text: #11355b;
+  --sub: #429586;
+  --nav-w: 200px;
+  --btn-text: #fff;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: var(--nav-w);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.8rem;
+  gap: 0.7rem;
+  box-shadow: 3px 0 18px rgba(0, 0, 0, 0.12);
+  z-index: 1200;
+}
+.logo {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.3px;
+  margin-bottom: 1.2rem;
+}
+.nav-actions {
+  width: 100%;
+}
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.nav-list li {
+  margin: 0.28rem 0;
+}
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 9px;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.23s;
+  border: 1px solid transparent;
+}
+.nav-btn i {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.nav-btn:hover {
+  background: #e9faf9;
+}
+.nav-btn.active {
+  background: linear-gradient(270deg, var(--accent), #65d7e2 60%);
+  color: var(--btn-text);
+}
+.nav-bottom {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.left-socials {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.left-socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--card);
+  transition: 0.2s;
+  text-decoration: none;
+}
+.left-socials a:hover {
+  color: var(--btn-text);
+  background: var(--accent);
+}
+.resume-btn {
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  border: 1px dashed #65d7e2;
+  text-decoration: none;
+}
+.resume-btn:hover {
+  background: linear-gradient(90deg, var(--accent), #53e2c6);
+  color: var(--btn-text);
+}
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--btn-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+.main {
+  margin-left: var(--nav-w);
+  min-height: 100vh;
+  overflow-y: auto;
+}
+.viewport {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem;
+}
+.panel-wrap {
+  width: 100%;
+  max-width: 1280px;
+  height: 100vh;
+  position: relative;
+  border-radius: 12px;
+  background: #f3fcfb;
+  padding: 1.3rem;
+  box-shadow: 0 13px 40px rgba(25, 179, 172, 0.12);
+  overflow-y: auto;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+  display: none;
+}
+.panel.active {
+  display: block;
+}
+.panel h2 {
+  color: var(--accent);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.panel h2 i {
+  color: var(--accent);
+}
+.panel p {
+  color: var(--sub);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.hero-card {
+  display: flex;
+  gap: 1.3rem;
+  align-items: center;
+  background: #e0f3f7;
+  border-radius: 10px;
+  padding: 1rem;
+}
+.hero-left {
+  width: 140px;
+  text-align: center;
+}
+.hero-left img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+.hero-right {
+  flex: 1;
+}
+.hero-right h2 {
+  margin: 0;
+}
+.tagline {
+  color: var(--sub);
+  margin-top: 5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0.9rem;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 5px 14px rgba(21, 79, 95, 0.11);
+}
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+.section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+  background: #e3faf2;
+  border: 1px solid #e9faf9;
+}
+.row {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.small {
+  font-size: 0.9rem;
+  color: var(--sub);
+}
+.chips {
+  padding: 0.3rem 0.6rem;
+  border-radius: 16px;
+  background: #d2f3f0;
+  font-weight: 600;
+}
+.panel-footer {
+  margin-top: 1.1rem;
+  color: var(--sub);
+  font-size: 0.88rem;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  margin-bottom: 0.5rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  resize: vertical;
+}
+button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.95rem 2.2rem;
+  border-radius: 7px;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #65d7e2;
+  cursor: pointer;
+}
+button[type="submit"]:hover {
+  background: #146c8b;
+}
+@media (max-width: 900px) {
+  :root {
+    --nav-w: 70px;
+  }
+  nav {
+    width: 70px;
+  }
+  .logo {
+    display: none;
+  }
+  .nav-btn span {
+    display: none;
+  }
+  .main {
+    margin-left: 70px;
+  }
+  .panel-wrap {
+    max-width: 970px;
+  }
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.6rem;
+  }
+  .main {
+    margin-left: 0;
+    margin-top: 70px;
+  }
+  .panel-wrap {
+    max-width: 100%;
+    height: calc(100vh - 90px);
+    border-radius: 0;
+    padding: 1rem;
+    box-shadow: none;
+  }
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.85rem;
+    gap: 1rem;
+  }
+  .hero-left img {
+    width: 93px;
+    height: 93px;
+  }
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 0.7rem;
+    border-radius: 9px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .left-socials {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <div class="logo">N L S Karthikeya</div>
+  <div class="nav-actions">
+    <ul class="nav-list" role="tablist">
+      <li><div class="nav-btn active" role="tab" data-target="summary"><i class="fa-solid fa-user"></i><span>About</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="skills"><i class="fa-solid fa-code"></i><span>Skills</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="projects"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="certifications"><i class="fa-solid fa-certificate"></i><span>Certifications</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></div></li>
+      <li><div class="nav-btn" role="tab" data-target="contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></div></li>
+    </ul>
+  </div>
+  <div class="nav-bottom">
+    <a class="resume-btn" href="My-Resume.pdf" download title="Download Resume"><i class="fa-solid fa-download"></i><span>Resume</span></a>
+    <div class="left-socials">
+      <a href="https://linkedin.com/in/nlskarthikeya" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/nlskarthikeya27" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://leetcode.com/karthikeya27" target="_blank"><i class="fa-solid fa-code"></i></a>
+    </div>
+    <div class="theme-toggle" id="themeToggle">🌞</div>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="viewport">
+    <div class="panel-wrap">
+
+      <!-- ABOUT -->
+      <section id="summary" class="panel active" role="tabpanel">
+        <div class="hero-card card">
+          <div class="hero-left">
+            <img src="BBG_2406.jpg" alt="N L S Karthikeya" />
+            <div style="height:10px"></div>
+            <a class="chips" href="#contact" style="text-decoration:none">Hire Me</a>
+          </div>
+          <div class="hero-right">
+            <h2><i class="fa-solid fa-hand-peace section-icon"></i> Hi, I'm N L S Karthikeya</h2>
+            <div class="tagline small">Full Stack Developer · AI Engineer</div>
+            <p class="small">
+              Highly motivated <strong>Computer Science Engineer</strong> specializing in <strong>Full Stack Development</strong> and <strong>Artificial Intelligence</strong>. Skilled in building real-world automation and analytics platforms with a strong foundation in <strong>Java</strong> and <strong>Python</strong>. Known for rapid prototyping, hands-on project delivery, and strong documentation.
+            </p>
+            <div style="margin-top:10px" class="row">
+              <a class="resume-btn" href="My-Resume.pdf" download><i class="fa-solid fa-file-arrow-down"></i>Resume</a>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h2><i class="fa-solid fa-lightbulb"></i> Quick Highlights</h2>
+          <div class="row" style="flex-wrap:wrap;">
+            <div class="card" style="background:transparent;box-shadow:none;flex:1 1 210px;">
+              <strong><i class="fa-solid fa-location-dot" style="color:var(--accent)"></i> Location:</strong>
+              <span class="small">Amaravati, India</span>
+            </div>
+            <div class="card" style="background:transparent;box-shadow:none;flex:1 1 210px;">
+              <strong><i class="fa-solid fa-microchip" style="color:var(--accent)"></i> Tech Stack:</strong>
+              <span class="small">Java · Python · MERN · TensorFlow · AWS</span>
+            </div>
+            <div class="card" style="background:transparent;box-shadow:none;flex:1 1 210px;">
+              <strong><i class="fa-solid fa-user-tie" style="color:var(--accent)"></i> Key Strengths:</strong>
+              <span class="small">Agile Development · Problem Solving · Documentation</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel-footer">Tip: Click items on the left to navigate smoothly to each section.</div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-briefcase section-icon"></i> Experience</h2>
+        <div class="card">
+          <h3><i class="fa-solid fa-building"></i> AI Intern – Infosys Springboard</h3>
+          <small class="small">2025 – Present · Remote</small>
+          <ul class="small" style="margin-top:.5rem;">
+            <li>Designed and developed intelligent AI systems and automation workflows.</li>
+            <li>Optimized ML models for efficiency; delivered presentations to mentors and collaborated on code reviews.</li>
+            <li>Improved process automation; contributed to code quality and maintainability.</li>
+          </ul>
+          <p class="small"><strong>Tech:</strong> Python · TensorFlow · Machine Learning · Project Presentation</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-laptop-code"></i> Data Science Intern – Codetech IT Solutions</h3>
+          <small class="small">Aug 2025 · Remote</small>
+          <ul class="small" style="margin-top:.5rem;">
+            <li>Data preprocessing, cleaning, EDA, and reporting scripts for large datasets.</li>
+            <li>Developed visual dashboards for reporting and upskilled peers in data techniques.</li>
+          </ul>
+          <p class="small"><strong>Tech:</strong> Python · Pandas · NumPy · Scikit-learn · Data Visualization</p>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-code section-icon"></i> Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="card"><strong>Languages:</strong><p class="small">Java (primary), Python, JavaScript, R</p></div>
+          <div class="card"><strong>Web Development:</strong><p class="small">HTML · CSS · React.js · Node.js · Express.js</p></div>
+          <div class="card"><strong>Databases:</strong><p class="small">MySQL · MongoDB</p></div>
+          <div class="card"><strong>Cloud & DevOps:</strong><p class="small">AWS · CI/CD · Docker · Git · GitHub</p></div>
+          <div class="card"><strong>AI & ML:</strong><p class="small">TensorFlow · Keras · Scikit-learn · NumPy · Pandas (CNN, RNN)</p></div>
+          <div class="card"><strong>Core Tools:</strong><p class="small">VS Code · Jupyter · Power BI · Excel</p></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-diagram-project section-icon"></i> Projects</h2>
+        <div class="projects-grid">
+          <div class="card project-card">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Automated Vending Machine</h3>
+            <p>Raspberry Pi-based vending system with QR/Stripe payments and webhook verification. Reduced manual errors; deployed at live event (150 transactions).</p>
+            <a href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+          <div class="card project-card">
+            <h3><i class="fa-solid fa-dumbbell"></i> Fitness Tracking System</h3>
+            <p>Full-stack cloud-deployed workout tracker with user authentication, BMI, and tips. Boosted engagement by 20%.</p>
+            <a href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+          <div class="card project-card">
+            <h3><i class="fa-solid fa-heart-pulse"></i> Heart Rate Analyzer</h3>
+            <p>Wearable device for abnormal heart rate detection and emergency alerts via Twilio API.</p>
+            <a href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+          <div class="card project-card">
+            <h3><i class="fa-solid fa-mountain"></i> Landslide Detection (DL)</h3>
+            <p>CNN-based landslide zone classification; pending IEEE publication and GIS integration.</p>
+            <a href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certifications" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-certificate section-icon"></i> Certifications & Credentials</h2>
+        <div class="skills-grid">
+          <div class="card"><h3>MERN Full Stack – Ethnus</h3><small class="small">2024</small></div>
+          <div class="card"><h3>Oracle GenAI Professional</h3><small class="small">2025</small></div>
+          <div class="card"><h3>MongoDB Admin</h3><small class="small">2025</small></div>
+          <div class="card"><h3>Java Programming – Coursera</h3><small class="small">2025</small></div>
+          <div class="card"><h3>Deep Learning – Infosys</h3><small class="small">2025</small></div>
+          <div class="card"><h3>Deloitte Tech Simulation</h3><small class="small">2025</small></div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-graduation-cap section-icon"></i> Education</h2>
+        <div class="card">
+          <h3><i class="fa-solid fa-school"></i> Vellore Institute of Technology – Amaravati</h3>
+          <small class="small">B.Tech in Computer Science · Sep 2022 – May 2026</small>
+          <p class="small">CGPA: <strong>8.0 / 10</strong></p>
+          <ul class="small">
+            <li>Honors in AI, ML, Cloud Computing, and Full Stack systems.</li>
+            <li>Project lead: Automated Vending Machine, Health & Safety Analytics.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="panel" role="tabpanel">
+        <h2><i class="fa-solid fa-envelope section-icon"></i> Get in Touch</h2>
+        <div class="card" style="max-width: 420px; margin: auto; box-shadow: 0 6px 26px rgba(25,179,172,0.15); padding: 2rem;">
+          <form id="contactForm" action="https://formsubmit.co/nlskarthikeya27@gmail.com" method="POST">
+            <!-- Honey pot spam prevention -->
+            <input type="text" name="_honey" style="display:none" />
+            <!-- Disable Formsubmit captcha -->
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+        <div class="card" style="margin-top: 1rem; text-align: center;">
+          <h3>Connect With Me</h3>
+          <div class="left-socials" style="justify-content: center;">
+            <a href="https://linkedin.com/in/nlskarthikeya" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/nlskarthikeya27" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://leetcode.com/karthikeya27" target="_blank"><i class="fa-solid fa-code"></i></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer style="margin-left: var(--nav-w); padding: 12px; color: var(--sub); text-align: center; background: transparent;">
+  © 2025 N L S Karthikeya | Crafted with Dedication & Impact
+</footer>
+
+<script>
+const navBtns = document.querySelectorAll('.nav-btn');
+const panels = document.querySelectorAll('.panel');
+let currentId = 'summary';
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.target;
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.target === target));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    currentId = target;
+  });
+});
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  themeToggle.textContent = document.body.classList.contains('dark') ? '🌞' : '🌚';
+});
+document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.target === 'contact'));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'contact'));
+    currentId = 'contact';
+    setTimeout(() => {
+      const nameInput = document.querySelector('#contactForm input[name="name"]');
+      if (nameInput) nameInput.focus();
+    }, 400);
+  });
+});
+</script>
+</body>
+</html>
